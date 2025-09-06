@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechFlow - Premium Tech News</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Screen -->
+    <div id="landing-screen" class="screen active">
+        <div class="landing-container">
+            <div class="logo-section">
+                <div class="logo clickable-logo" id="main-logo">
+                    <span class="logo-tech">Tech</span><span class="logo-flow">Flow</span>
+                </div>
+                <p class="tagline">Your premium source for enhanced technology news</p>
+            </div>
+            <button id="get-started-btn" class="btn btn--primary btn--lg">Get Started</button>
+        </div>
+    </div>
+
+    <!-- Category Selection Screen -->
+    <div id="category-screen" class="screen">
+        <div class="screen-header">
+            <div class="logo-small clickable-logo" id="category-logo">
+                <span class="logo-tech">Tech</span><span class="logo-flow">Flow</span>
+            </div>
+            <h1>Choose Your Interests</h1>
+            <p>Select categories for AI-enhanced articles</p>
+        </div>
+        <div class="categories-grid" id="categories-grid">
+            <!-- Categories will be dynamically populated -->
+        </div>
+        <div class="category-actions">
+            <button id="continue-btn" class="btn btn--primary btn--lg" disabled>Generate AI Articles</button>
+        </div>
+    </div>
+
+    <!-- Articles Feed Screen -->
+    <div id="articles-screen" class="screen">
+        <div class="screen-header">
+            <div class="header-top">
+                <div class="logo-small clickable-logo" id="articles-logo">
+                    <span class="logo-tech">Tech</span><span class="logo-flow">Flow</span>
+                </div>
+                <div class="header-actions">
+                    <button id="search-toggle" class="btn btn--outline btn--sm">🔍 Search</button>
+                    <button id="refresh-btn" class="btn btn--outline btn--sm">🔄 Refresh</button>
+                </div>
+            </div>
+            <div class="search-container hidden" id="search-container">
+                <input type="text" id="search-input" class="form-control search-input" placeholder="Search through AI-enhanced articles..." spellcheck="false" autocomplete="off">
+                <button id="clear-search" class="btn btn--outline btn--sm">Clear</button>
+            </div>
+        </div>
+        
+        <div class="loading-container hidden" id="articles-loading">
+            <div class="loading-spinner"></div>
+            <p>Generating AI-enhanced articles...</p>
+            <div class="loading-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="loading-progress"></div>
+                </div>
+                <p class="progress-text" id="progress-text">Initializing AI engine...</p>
+            </div>
+        </div>
+
+        <div class="error-container hidden" id="articles-error">
+            <div class="error-message">
+                <h3>Unable to load articles</h3>
+                <p id="error-text">Please check your connection and try again.</p>
+                <button id="retry-btn" class="btn btn--primary">Retry</button>
+            </div>
+        </div>
+
+        <div class="search-results-info hidden" id="search-results">
+            <p>Showing <span id="results-count">0</span> results for "<span id="search-term"></span>"</p>
+        </div>
+
+        <div class="articles-grid" id="articles-grid">
+            <!-- Articles will be dynamically populated -->
+        </div>
+    </div>
+
+    <!-- Article Detail Screen -->
+    <div id="article-screen" class="screen">
+        <div class="article-header">
+            <div class="nav-controls">
+                <button id="back-btn" class="btn btn--outline btn--sm">← Back to Articles</button>
+                <div class="logo-small clickable-logo" id="article-logo">
+                    <span class="logo-tech">Tech</span><span class="logo-flow">Flow</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="share-btn" class="btn btn--outline btn--sm">📤 Share</button>
+            </div>
+        </div>
+        
+        <div class="article-content" id="article-content">
+            <!-- Article content will be dynamically populated -->
+        </div>
+
+        <div class="related-articles-section">
+            <h3>More AI-Enhanced Articles</h3>
+            <div class="related-articles" id="related-articles">
+                <!-- Related articles will be dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Loading Modal for AI Generation -->
+    <div id="ai-loading-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="ai-loading-animation">
+                <div class="ai-brain">
+                    <div class="brain-pulse"></div>
+                    <span class="ai-icon">🤖</span>
+                </div>
+                <h3>AI Engine Processing...</h3>
+                <p id="ai-progress-text">Analyzing technology trends...</p>
+                <div class="ai-progress-bar">
+                    <div class="ai-progress-fill" id="ai-progress"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
