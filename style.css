@@ -1699,3 +1699,220 @@ body {
     font-size: var(--font-size-2xl);
   }
 }
+
+/* Mobile-First Approach - Add to end of style.css */
+
+/* Base mobile styles (320px+) */
+@media (max-width: 767px) {
+  body {
+    overflow-x: hidden;
+  }
+  
+  .screen {
+    padding: var(--space-12);
+    height: 100vh;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Touch-friendly buttons */
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: var(--space-12) var(--space-20);
+    font-size: var(--font-size-base);
+  }
+  
+  .btn--lg {
+    min-height: 52px;
+    padding: var(--space-16) var(--space-24);
+  }
+  
+  /* Landing screen mobile */
+  .landing-container {
+    max-width: 100%;
+    padding: var(--space-16);
+  }
+  
+  .logo {
+    font-size: 2.5rem;
+    line-height: 1.1;
+  }
+  
+  .tagline {
+    font-size: var(--font-size-lg);
+    line-height: 1.4;
+  }
+}
+
+/* Small mobile devices (up to 480px) */
+@media (max-width: 480px) {
+  .screen {
+    padding: var(--space-8);
+  }
+  
+  /* Categories grid - single column */
+  .categories-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    margin-bottom: var(--space-20);
+  }
+  
+  .category-card {
+    padding: var(--space-16);
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  .category-icon {
+    font-size: 2rem;
+    margin-bottom: var(--space-8);
+  }
+  
+  .category-name {
+    font-size: var(--font-size-lg);
+  }
+  
+  .category-description {
+    font-size: var(--font-size-xs);
+  }
+  
+  /* Articles grid - single column */
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+  
+  .article-card {
+    margin-bottom: var(--space-12);
+  }
+  
+  .article-content-preview {
+    padding: var(--space-16);
+  }
+  
+  .article-title {
+    font-size: var(--font-size-base);
+    line-height: 1.3;
+  }
+  
+  /* Header mobile improvements */
+  .header-top {
+    flex-direction: column;
+    gap: var(--space-8);
+    align-items: stretch;
+  }
+  
+  .header-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-8);
+  }
+  
+  .nav-controls {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  /* Search mobile */
+  .search-container {
+    flex-direction: row;
+    gap: var(--space-8);
+  }
+  
+  .search-input {
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: var(--space-12);
+  }
+  
+  /* Article detail mobile */
+  .article-full-title {
+    font-size: var(--font-size-2xl);
+    line-height: 1.2;
+  }
+  
+  .article-full-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-8);
+  }
+  
+  .article-header {
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+  
+  /* Modal mobile */
+  .modal-content {
+    width: 95%;
+    max-width: 350px;
+    margin: var(--space-16);
+  }
+}
+
+/* Large mobile/small tablet (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-16);
+  }
+  
+  .articles-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-16);
+  }
+  
+  .search-container {
+    flex-direction: row;
+  }
+}
+
+/* Touch improvements for all mobile */
+@media (max-width: 768px) {
+  /* Larger touch targets */
+  .clickable-logo {
+    padding: var(--space-8);
+    margin: calc(var(--space-8) * -1);
+  }
+  
+  .category-card,
+  .article-card,
+  .related-article-card {
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0, 255, 65, 0.1);
+  }
+  
+  /* Smooth scrolling */
+  .screen {
+    scroll-behavior: smooth;
+  }
+  
+  /* Loading states mobile */
+  .loading-container {
+    padding: var(--space-16);
+  }
+  
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+  }
+  
+  /* Error states mobile */
+  .error-container {
+    padding: var(--space-16);
+  }
+  
+  /* Toast notifications mobile */
+  .toast-container {
+    top: var(--space-16);
+    right: var(--space-16);
+    left: var(--space-16);
+  }
+  
+  .toast {
+    max-width: none;
+    margin-bottom: var(--space-8);
+  }
+}
